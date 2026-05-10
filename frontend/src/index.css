@@ -1,0 +1,5 @@
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #eef4ff 0%, #f8fafc 40%, #f3f4f6 100%);
+  color: #111827;
+}
