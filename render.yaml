@@ -1,0 +1,23 @@
+databases:
+  - name: cursorprojdb
+    plan: free
+    databaseName: cursorproj
+    user: cursorproj
+
+services:
+  - type: web
+    plan: free
+    name: cursorproj-api
+    runtime: python
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: python -m gunicorn config.asgi:application -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cursorprojdb
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "4"
