@@ -1,6 +1,11 @@
 /** Full API base URL including `/api` (set in hosting: VITE_API_URL). */
-export const API =
-  import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api";
+function apiBaseUrl() {
+  const raw = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000/api";
+  const trimmed = raw.replace(/\/+$/, "");
+  return trimmed.endsWith("/api") ? trimmed : `${trimmed}/api`;
+}
+
+export const API = apiBaseUrl();
 
 export const getCustomerToken = () => localStorage.getItem("customer_access") || "";
 export const getAdminToken = () => localStorage.getItem("admin_access") || "";
